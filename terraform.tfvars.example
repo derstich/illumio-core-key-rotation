@@ -1,0 +1,23 @@
+pce_host     = "https://<pce-host>:443"
+org_id       = 1234567
+console_host = "https://<subdomain>.illumio.ai"
+
+# key_lifetime_seconds = 7776000  # tenant maximum, 90 days
+
+service_accounts = {
+  "ci-pipeline" = {
+    description   = "Applies policy from CI"
+    rotation_days = 30
+    roles         = [{ role_id = "ruleset_manager" }]
+  }
+  "reporting" = {
+    rotation_days = 14
+    roles         = [{ role_id = "viewer" }]
+  }
+  "app-owner-shop" = {
+    roles = [{
+      role_id = "ruleset_manager"
+      scope   = [{ type = "label", value = "/orgs/1234567/labels/42" }]
+    }]
+  }
+}
