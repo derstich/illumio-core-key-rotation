@@ -4,6 +4,9 @@ Create Illumio Console service accounts and rotate their API keys with Terraform
 unmodified [`alexgoller/illumio-core`](https://registry.terraform.io/providers/alexgoller/illumio-core)
 provider (≥ 2.4).
 
+Companion project: [illumio-core-users-from-file](https://github.com/derstich/illumio-core-users-from-file)
+(Console users from a CSV or HCL file).
+
 Each service account in `service_accounts` gets exactly **one** Terraform-managed API key. It is
 rotated every `rotation_days`: the new key is created first, the old one is deleted afterwards, so
 there is no moment without a valid key.
